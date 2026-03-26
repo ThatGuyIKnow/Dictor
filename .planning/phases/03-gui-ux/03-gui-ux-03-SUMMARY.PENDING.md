@@ -65,7 +65,7 @@ Each task was committed atomically:
 1. **Task 1: Update Flet UI to render live search + keyboard control + copy shortcut** - `0dff405` (feat)
 2. **[Bugfix from Task 2 verification] Fix immediate crash in window event persistence** - `b11498c` (fix)
 3. **[Bugfix from Task 2 verification] Make arrow navigation work while typing + make suggestions clickable** - `1adec59` (fix)
-4. **[Bugfix from Task 2 verification] Fix caret pinning + SharedPreferences value types** - _pending commit_ (fix)
+4. **[Bugfix from Task 2 verification] Fix caret pinning + SharedPreferences value types** - `13dd65d` (fix)
 
 **Plan metadata:** _pending_ (will be updated after human verification is re-run)
 
@@ -111,7 +111,7 @@ Each task was committed atomically:
 - **Fix:** Store window geometry values as strings and parse them back to ints; use `TextSelection(base_offset=..., extent_offset=...)`.
 - **Files modified:** `src/ui/prefs.py`, `src/ui/app.py`, `tests/test_ui_prefs.py`
 - **Verification:** `.venv/bin/python -m pytest -q` and `.venv/bin/python -m compileall main.py src/ui/app.py src/ui/prefs.py`
-- **Committed in:** _pending_
+- **Committed in:** `13dd65d`
 
 ---
 
