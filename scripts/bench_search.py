@@ -21,18 +21,25 @@ def main() -> int:
     # Warm-up
     engine.suggest("definition")
 
-    durations_ms: list[float] = []
-    for _ in range(50):
-        start = time.perf_counter()
-        engine.suggest("definition")
-        end = time.perf_counter()
-        durations_ms.append((end - start) * 1000.0)
+    engine.suggest("definaton")
 
-    p50_ms = int(round(statistics.median(durations_ms)))
-    print(f"suggest_ms_p50={p50_ms}")
+    def measure_p50_ms(query: str, *, runs: int = 50) -> int:
+        durations_ms: list[float] = []
+        for _ in range(runs):
+            start = time.perf_counter()
+            engine.suggest(query)
+            end = time.perf_counter()
+            durations_ms.append((end - start) * 1000.0)
+        return int(round(statistics.median(durations_ms)))
+
+    p50_exact_ms = measure_p50_ms("definition", runs=50)
+    p50_fuzzy_ms = measure_p50_ms("definaton", runs=50)
+
+    print(f"suggest_exact_ms_p50={p50_exact_ms}")
+    print(f"suggest_fuzzy_ms_p50={p50_fuzzy_ms}")
     print(f"entries_count={len(wordlist)}")
 
-    return 0 if p50_ms <= 50 else 1
+    return 0 if (p50_exact_ms <= 50 and p50_fuzzy_ms <= 150) else 1
 
 
 if __name__ == "__main__":
