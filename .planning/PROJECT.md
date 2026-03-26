@@ -14,13 +14,13 @@ Instant offline word lookup with fuzzy spell correction — no internet, no fric
 
 - [x] Offline local dictionary database bundled with the app (Validated in Phase 1: Data Foundation)
 - [x] App starts in under 2 seconds on a modern Linux desktop (Validated in Phase 1: Data Foundation)
+- [x] Fuzzy spell correction: show ranked list of close matches when input is misspelled (Validated in Phase 2: Search & Definition)
+- [x] Definition display: show full definition for the selected/matched word (Validated in Phase 2: Search & Definition)
 
 ### Active
 
 - [ ] Flet-based GUI — compact form factor similar to a calculator app
 - [ ] Live search: results update as the user types (no submit button required)
-- [ ] Fuzzy spell correction: show ranked list of close matches when input is misspelled
-- [ ] Definition display: show full definition for the selected/matched word
 - [ ] Correct spelling shown alongside or before definition
 - [ ] AppImage packaging for Linux desktop distribution
 
