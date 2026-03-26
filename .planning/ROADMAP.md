@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Data Foundation** - Offline dictionary database built, bundled, and accessible with sub-2s startup verified (completed 2026-03-26)
 - [x] **Phase 2: Search & Definition** - Fuzzy search and full definition retrieval working with unit tests, no GUI dependency
-- [ ] **Phase 3: GUI & UX** - Flet window delivers the complete user experience with keyboard nav, dark mode, and UX polish
+- [x] **Phase 3: GUI & UX** - Flet window delivers the complete user experience with keyboard nav, dark mode, and UX polish (completed 2026-03-26)
 - [ ] **Phase 4: AppImage Packaging** - Self-contained AppImage runs on a clean Linux system without installation
 
 ## Phase Details
@@ -64,7 +64,7 @@ Plans:
 Plans:
 - [x] 03-gui-ux-01-PLAN.md — Tested plain-text definition formatter for clipboard
 - [x] 03-gui-ux-02-PLAN.md — Preferences helpers for theme + window state persistence
-- [ ] 03-gui-ux-03-PLAN.md — Flet UI wiring (live search + keyboard) + theme/window/copy UX requirements (pending re-verify after crash fix b11498c)
+- [x] 03-gui-ux-03-PLAN.md — Flet UI wiring (live search + keyboard) + theme/window/copy UX requirements
 
 ### Phase 4: AppImage Packaging
 **Goal**: Dictor ships as a self-contained AppImage that installs by download and runs on any supported Linux system
@@ -85,5 +85,16 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Data Foundation | 3/3 | Complete   | 2026-03-26 |
 | 2. Search & Definition | 5/5 | Complete | 2026-03-26 |
-| 3. GUI & UX | 2/3 | In Progress | - |
+| 3. GUI & UX | 3/3 | Complete | 2026-03-26 |
 | 4. AppImage Packaging | 0/? | Not started | - |
+
+### Phase 5: Nice UI/UX polish: horizontal 1/3-2/3 layout; pre-load top 10; auto-show top recommendation while searching; blackish left panel; rounded bottom corners; dedicated left suggestions area with hidden overflow
+
+**Goal:** The GUI feels polished: a stable horizontal 1/3 (suggestions) + 2/3 (definition) layout with a dedicated dark suggestions panel, and the top recommendation auto-previews while the user is searching.
+**Requirements**: TBD
+**Depends on:** Phase 4
+**Plans:** 2 plans
+
+Plans:
+- [ ] 05-nice-ui-ux-polish-horizontal-1-3-2-3-layout-pre-load-top-10-auto-show-top-recommendation-while-searching-blackish-left-panel-rounded-bottom-corners-dedicated-left-suggestions-area-with-hidden-overflow-01-PLAN.md — Add tested SearchSession auto-preview mode for top recommendation
+- [ ] 05-nice-ui-ux-polish-horizontal-1-3-2-3-layout-pre-load-top-10-auto-show-top-recommendation-while-searching-blackish-left-panel-rounded-bottom-corners-dedicated-left-suggestions-area-with-hidden-overflow-02-PLAN.md — Polish Flet UI layout/styling (horizontal split + dark clipped suggestions panel)
