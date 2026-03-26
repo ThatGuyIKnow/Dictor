@@ -40,12 +40,14 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The canonical spelling of the matched word is available as a distinct field, separate from the query
    4. A selected word's definition includes: part of speech, all numbered senses, example sentences, and synonyms/antonyms — each populated from WordNet where available
    5. Arrow key navigation, Enter to select, and Escape to clear are handled at the service/event level (logic verified independently of rendering)
-**Plans**: 3 plans
+**Plans**: 5 plans
 
 Plans:
 - [x] 02-search-definition-01-PLAN.md — Rapidfuzz-based fuzzy suggestion engine + benchmark
 - [x] 02-search-definition-02-PLAN.md — Definition payload completeness (synonyms/antonyms) + DefinitionService
 - [x] 02-search-definition-03-PLAN.md — Headless debounce + keyboard navigation session (GUI-free)
+- [x] 02-search-definition-04-PLAN.md — Fix fuzzy ranking quality on bundled wordlist + benchmark misspelling path
+- [ ] 02-search-definition-05-PLAN.md — Fix example sentence extraction + strengthen bundled-asset verification
 
 ### Phase 3: GUI & UX
 **Goal**: Users experience the full Dictor interface — compact window, live search, readable definitions, and keyboard control
