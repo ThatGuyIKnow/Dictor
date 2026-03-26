@@ -60,7 +60,7 @@ Each task was committed atomically:
    - `1694d04` (test)
    - `1e0a429` (feat)
 
-**Plan metadata:** _pending_
+**Plan metadata:** `8e6b6f1` (docs)
 
 ## Files Created/Modified
 - `src/ui/definition_text.py` - Pure formatter for clipboard text output
