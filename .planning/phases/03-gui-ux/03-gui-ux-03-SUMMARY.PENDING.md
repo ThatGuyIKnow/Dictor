@@ -64,6 +64,7 @@ Each task was committed atomically:
 
 1. **Task 1: Update Flet UI to render live search + keyboard control + copy shortcut** - `0dff405` (feat)
 2. **[Bugfix from Task 2 verification] Fix immediate crash in window event persistence** - `b11498c` (fix)
+3. **[Bugfix from Task 2 verification] Make arrow navigation work while typing + make suggestions clickable** - `1adec59` (fix)
 
 **Plan metadata:** _pending_ (will be updated after human verification is re-run)
 
@@ -91,7 +92,17 @@ Each task was committed atomically:
 
 ---
 
-**Total deviations:** 1 auto-fixed (1 bug)
+**2. [UX Bug] Arrow navigation and suggestion clicking did not work in practice**
+- **Found during:** Task 2 (Human verify GUI behaviors)
+- **Issue:** Up/Down keys were being handled as TextField caret movement (and some key names were being ignored), and the suggestions list rows were not clickable.
+- **Fix:** Accept `Up`/`Down`/`Esc` key variants; keep TextField caret pinned to end after arrow navigation; add clickable suggestion rows that load the selected definition and refocus the search field.
+- **Files modified:** `src/ui/app.py`, `tests/test_ui_app_keyboard_and_clickable.py`
+- **Verification:** `.venv/bin/python -m pytest -q` and `.venv/bin/python -m compileall main.py src/ui/app.py`
+- **Committed in:** `1adec59`
+
+---
+
+**Total deviations:** 2 auto-fixed (2 bugs)
 **Impact on plan:** Required for correctness; no scope creep beyond preventing immediate runtime crash.
 
 ## Issues Encountered
