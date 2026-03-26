@@ -27,7 +27,7 @@
 
 ### Data & Packaging
 
-- [ ] **DATA-01**: App bundles an offline dictionary database (WordNet via `wn` package) — no internet required at runtime
+- [x] **DATA-01**: App bundles an offline dictionary database (WordNet via `wn` package) — no internet required at runtime
 - [ ] **DATA-02**: App starts in under 2 seconds on a modern Linux desktop
 - [ ] **PKG-01**: App is distributed as a self-contained AppImage for Linux
 
@@ -69,7 +69,7 @@ Explicitly excluded. Documented to prevent scope creep.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | Phase 1 | Pending |
+| DATA-01 | Phase 1 | Complete |
 | DATA-02 | Phase 1 | Pending |
 | SRCH-01 | Phase 2 | Pending |
 | SRCH-02 | Phase 2 | Pending |
