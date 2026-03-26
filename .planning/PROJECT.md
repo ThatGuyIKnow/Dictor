@@ -16,11 +16,11 @@ Instant offline word lookup with fuzzy spell correction — no internet, no fric
 - [x] App starts in under 2 seconds on a modern Linux desktop (Validated in Phase 1: Data Foundation)
 - [x] Fuzzy spell correction: show ranked list of close matches when input is misspelled (Validated in Phase 2: Search & Definition)
 - [x] Definition display: show full definition for the selected/matched word (Validated in Phase 2: Search & Definition)
+- [x] Flet-based GUI — compact form factor similar to a calculator app (Validated in Phase 3: GUI & UX)
+- [x] Live search: results update as the user types (no submit button required) (Validated in Phase 3: GUI & UX)
 
 ### Active
 
-- [ ] Flet-based GUI — compact form factor similar to a calculator app
-- [ ] Live search: results update as the user types (no submit button required)
 - [ ] Correct spelling shown alongside or before definition
 - [ ] AppImage packaging for Linux desktop distribution
 
@@ -42,6 +42,11 @@ Instant offline word lookup with fuzzy spell correction — no internet, no fric
 - Build-time DB builder: `data/build_db.py`; runtime verifiers/bench: `scripts/verify_db.py`, `scripts/bench_startup.py`
 - Fuzzy matching planned for Phase 2 (likely `rapidfuzz`)
 - AppImage packaging planned for Phase 4 (tooling to be validated on Ubuntu 20.04)
+
+Current UI state:
+- Compact Flet UI wired to `SearchSession` (live suggestions + Enter/Escape)
+- Theme persistence + window geometry persistence via shared preferences
+- Ctrl+Shift+C copies the current definition as stable plain text
 
 ## Constraints
 
@@ -78,4 +83,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after Phase 1 completion*
+*Last updated: 2026-03-26 after Phase 3 completion*
