@@ -31,6 +31,18 @@ def test_misspelled_query_returns_ranked_suggestions_and_canonical_differs() -> 
     assert scores == sorted(scores, reverse=True)
 
 
+def test_misspelling_ranking_avoids_short_token_false_positives() -> None:
+    engine = SearchEngine(
+        ["at", "in", "definition", "definite", "deflation", "destination"]
+    )
+
+    results = engine.suggest("definaton")
+
+    assert results.canonical == "definition"
+    assert results.suggestions
+    assert len(results.suggestions[0].lemma) >= 5
+
+
 def test_suggestions_are_capped_to_10_items() -> None:
     wordlist = [f"word{i}" for i in range(25)]
     engine = SearchEngine(wordlist)
