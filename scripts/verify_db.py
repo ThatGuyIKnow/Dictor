@@ -1,0 +1,92 @@
+"""Fast offline integrity verification for bundled dictionary assets.
+
+This verifier must NOT perform any network operations.
+"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+
+def _fail(msg: str) -> int:
+    print(msg, file=sys.stderr)
+    return 1
+
+
+def main() -> int:
+    repo_root = Path(__file__).resolve().parents[1]
+    db_path = repo_root / "src" / "assets" / "dictionary.db"
+    wordlist_path = repo_root / "src" / "assets" / "wordlist.txt"
+
+    if not db_path.exists():
+        return _fail(f"Missing DB: {db_path}")
+
+    # Basic SQLite header check.
+    header = db_path.read_bytes()[:16]
+    if header != b"SQLite format 3\x00":
+        return _fail(f"Not a SQLite DB (bad header): {db_path}")
+
+    try:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    except Exception as exc:  # noqa: BLE001
+        return _fail(f"Failed to open DB: {db_path} ({exc!r})")
+
+    try:
+        # Table exists.
+        row = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='entries'"
+        ).fetchone()
+        if row is None:
+            return _fail("Missing required table: entries")
+
+        # Scale sanity check.
+        (count,) = conn.execute("SELECT COUNT(*) FROM entries").fetchone()
+        if int(count) <= 100_000:
+            return _fail(f"Unexpected entries count (expected > 100000): {count}")
+
+        # Sample payload sanity.
+        row = conn.execute(
+            "SELECT payload_json FROM entries WHERE lemma = ?", ("dog",)
+        ).fetchone()
+        if row is None:
+            return _fail("Missing required lemma: dog")
+
+        payload = json.loads(row[0])
+        senses = payload.get("senses", [])
+        if not isinstance(senses, list) or not senses:
+            return _fail("Lemma 'dog' has no senses payload")
+
+        has_definition = any(
+            isinstance(s.get("definition"), str) and s["definition"].strip()
+            for s in senses
+            if isinstance(s, dict)
+        )
+        if not has_definition:
+            return _fail("Lemma 'dog' payload contains no non-empty definition")
+    finally:
+        conn.close()
+
+    if not wordlist_path.exists():
+        return _fail(f"Missing wordlist: {wordlist_path}")
+
+    lines = 0
+    found_dog = False
+    with wordlist_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            lines += 1
+            if line == "dog\n" or line.rstrip("\n") == "dog":
+                found_dog = True
+
+    if lines <= 100_000:
+        return _fail(f"Unexpected wordlist line count (expected > 100000): {lines}")
+    if not found_dog:
+        return _fail("Wordlist missing lemma as full line: dog")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
