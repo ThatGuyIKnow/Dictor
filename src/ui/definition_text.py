@@ -1,37 +1,24 @@
-"""Plain-text formatting helpers for GUI clipboard copy.
-
-This module is intentionally GUI-free and side-effect-free.
-"""
-
 from __future__ import annotations
 
 from src.definition import DefinitionEntry
 
 
 def format_definition_for_clipboard(entry: DefinitionEntry) -> str:
-    lines: list[str] = []
+    lines: list[str] = [entry.lemma, ""]
 
-    # Header
-    lines.append(entry.lemma)
-    lines.append("")
-
-    # Senses
-    for i, sense in enumerate(entry.senses, start=1):
-        pos = sense.pos or "?"
+    for idx, sense in enumerate(entry.senses, start=1):
         definition = sense.definition or ""
+        lines.append(f"{idx}. [{sense.pos}] {definition}".rstrip())
 
-        lines.append(f"{i}. [{pos}] {definition}".rstrip())
+        for ex in sense.examples:
+            lines.append(f"   - {ex}".rstrip())
 
-        for example in sense.examples:
-            lines.append(f"   - {example}".rstrip())
-
-    # Synonyms/antonyms
-    if entry.synonyms:
+    if entry.synonyms or entry.antonyms:
         lines.append("")
-        lines.append(f"Synonyms: {', '.join(entry.synonyms)}")
 
-    if entry.antonyms:
-        lines.append("")
-        lines.append(f"Antonyms: {', '.join(entry.antonyms)}")
+        if entry.synonyms:
+            lines.append(f"Synonyms: {', '.join(entry.synonyms)}")
+        if entry.antonyms:
+            lines.append(f"Antonyms: {', '.join(entry.antonyms)}")
 
     return "\n".join(lines) + "\n"
