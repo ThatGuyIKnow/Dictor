@@ -181,7 +181,11 @@ def main(page: ft.Page) -> None:
             if session.definition is None:
                 return
             text = format_definition_for_clipboard(session.definition)
-            page.run_task(_copy_definition_to_clipboard(text))
+
+            async def _do_copy() -> None:
+                await _copy_definition_to_clipboard(text)
+
+            page.run_task(_do_copy)
             _set_status("Copied definition")
             status.update()
             return
@@ -230,8 +234,10 @@ def main(page: ft.Page) -> None:
 
     page.run_task(_apply_prefs_on_startup)
 
-    async def _persist_theme(mode: ft.ThemeMode) -> None:
-        await page.shared_preferences.set(THEME_MODE_KEY, theme_mode_to_pref(mode))
+    async def _persist_theme() -> None:
+        await page.shared_preferences.set(
+            THEME_MODE_KEY, theme_mode_to_pref(page.theme_mode)
+        )
 
     def on_theme_toggle(_: ft.ControlEvent) -> None:
         page.theme_mode = (
@@ -244,7 +250,7 @@ def main(page: ft.Page) -> None:
             if page.theme_mode == ft.ThemeMode.DARK
             else ft.Icons.LIGHT_MODE
         )
-        page.run_task(_persist_theme(page.theme_mode))
+        page.run_task(_persist_theme)
         page.update()
 
     theme_toggle.on_click = on_theme_toggle
@@ -275,7 +281,7 @@ def main(page: ft.Page) -> None:
             ft.WindowEventType.CLOSE,
         }:
             return
-        page.run_task(_persist_window_state())
+        page.run_task(_persist_window_state)
 
     page.window.on_event = on_window_event
 
