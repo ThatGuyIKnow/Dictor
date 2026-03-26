@@ -54,12 +54,17 @@ Plans:
 **Depends on**: Phase 2
 **Requirements**: UX-01, UX-02, UX-03
 **Success Criteria** (what must be TRUE):
-  1. App launches in dark mode by default (or offers a dark/light toggle) and the theme persists across sessions
-  2. Window position is saved on close and restored on next launch — the window opens where the user left it
-  3. User can copy the current definition to clipboard using a keyboard shortcut without leaving the keyboard
-  4. The cursor is in the search field immediately on launch — no click required to start typing
-**Plans**: TBD
+   1. App launches in dark mode by default (or offers a dark/light toggle) and the theme persists across sessions
+   2. Window position is saved on close and restored on next launch — the window opens where the user left it
+   3. User can copy the current definition to clipboard using a keyboard shortcut without leaving the keyboard
+   4. The cursor is in the search field immediately on launch — no click required to start typing
+**Plans**: 3 plans
 **UI hint**: yes
+
+Plans:
+- [ ] 03-gui-ux-01-PLAN.md — Tested plain-text definition formatter for clipboard
+- [ ] 03-gui-ux-02-PLAN.md — Preferences helpers for theme + window state persistence
+- [ ] 03-gui-ux-03-PLAN.md — Flet UI wiring (live search + keyboard) + theme/window/copy UX requirements
 
 ### Phase 4: AppImage Packaging
 **Goal**: Dictor ships as a self-contained AppImage that installs by download and runs on any supported Linux system
