@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-gui-ux-01-PLAN.md
-last_updated: "2026-03-26T13:27:36.679Z"
+stopped_at: Completed 03-gui-ux-02-PLAN.md
+last_updated: "2026-03-26T13:29:55.583Z"
 last_activity: 2026-03-26
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 11
-  completed_plans: 9
+  completed_plans: 10
   percent: 33
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Position
 
 Phase: 03 (gui-ux) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-03-26
 
@@ -61,6 +61,7 @@ Progress: [███░░░░░░░] 33%
 | Phase 02-search-definition P04 | 2 min | 2 tasks | 3 files |
 | Phase 02-search-definition P05 | 1 min | 2 tasks | 4 files |
 | Phase 03-gui-ux P01 | 2 min | 1 tasks | 2 files |
+| Phase 03-gui-ux P02 | 3 min | 1 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,8 @@ Recent decisions affecting current work:
 - [Phase 02-search-definition]: Filter fuzzy candidates using a dynamic minimum length and score cutoff, with a len>=2 fallback to avoid empty results
 - [Phase 02-search-definition]: Benchmark and budget the misspelling/fuzzy path separately from exact-match latency
 - [Phase 03-gui-ux]: Strip trailing spaces from clipboard formatter lines to keep output clean and deterministic.
+- [Phase 03-gui-ux]: Persist theme mode via ft.ThemeMode.name strings (SYSTEM/LIGHT/DARK)
+- [Phase 03-gui-ux]: Persist window geometry as four optional int keys; omit None on serialization
 
 ### Pending Todos
 
@@ -90,6 +93,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T13:27:36.676Z
-Stopped at: Completed 03-gui-ux-01-PLAN.md
+Last session: 2026-03-26T13:29:55.581Z
+Stopped at: Completed 03-gui-ux-02-PLAN.md
 Resume file: None
