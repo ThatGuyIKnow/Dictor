@@ -1,0 +1,77 @@
+# Roadmap: Dictor
+
+## Overview
+
+Dictor is built data-first. Phase 1 establishes the offline dictionary database and verifies it bundles correctly. Phase 2 builds the search and definition logic entirely without a GUI, so it can be unit-tested in isolation. Phase 3 wires that logic into a Flet window using async-only event handling and delivers the full user experience. Phase 4 isolates the highest-risk work — AppImage packaging and clean-system validation — so it does not block or pollute earlier phases.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Data Foundation** - Offline dictionary database built, bundled, and accessible with sub-2s startup verified
+- [ ] **Phase 2: Search & Definition** - Fuzzy search and full definition retrieval working with unit tests, no GUI dependency
+- [ ] **Phase 3: GUI & UX** - Flet window delivers the complete user experience with keyboard nav, dark mode, and UX polish
+- [ ] **Phase 4: AppImage Packaging** - Self-contained AppImage runs on a clean Linux system without installation
+
+## Phase Details
+
+### Phase 1: Data Foundation
+**Goal**: The offline dictionary database exists, is queryable, and the app starts in under 2 seconds
+**Depends on**: Nothing (first phase)
+**Requirements**: DATA-01, DATA-02
+**Success Criteria** (what must be TRUE):
+  1. Running `build_db.py` produces a `dictionary.db` SQLite file containing all WordNet entries via the `wn` package
+  2. `DictionaryStore` can look up a word and return its definition data without any network call
+  3. The app window appears and the search field is interactive within 2 seconds of launch on a modern Linux desktop
+  4. The wordlist can be loaded into memory at startup in under 200ms (basis for fuzzy engine performance)
+**Plans**: TBD
+
+### Phase 2: Search & Definition
+**Goal**: Fuzzy search and full definition retrieval work correctly and quickly, verifiable without a GUI
+**Depends on**: Phase 1
+**Requirements**: SRCH-01, SRCH-02, SRCH-03, SRCH-04, DEFN-01, DEFN-02, DEFN-03, DEFN-04
+**Success Criteria** (what must be TRUE):
+  1. Typing a correctly spelled word returns it as the top result within 150ms (including debounce)
+  2. Typing a misspelled word (e.g., "definaton") returns a ranked list of close matches capped at 10 results
+  3. The canonical spelling of the matched word is available as a distinct field, separate from the query
+  4. A selected word's definition includes: part of speech, all numbered senses, example sentences, and synonyms/antonyms — each populated from WordNet where available
+  5. Arrow key navigation, Enter to select, and Escape to clear are handled at the service/event level (logic verified independently of rendering)
+**Plans**: TBD
+
+### Phase 3: GUI & UX
+**Goal**: Users experience the full Dictor interface — compact window, live search, readable definitions, and keyboard control
+**Depends on**: Phase 2
+**Requirements**: UX-01, UX-02, UX-03
+**Success Criteria** (what must be TRUE):
+  1. App launches in dark mode by default (or offers a dark/light toggle) and the theme persists across sessions
+  2. Window position is saved on close and restored on next launch — the window opens where the user left it
+  3. User can copy the current definition to clipboard using a keyboard shortcut without leaving the keyboard
+  4. The cursor is in the search field immediately on launch — no click required to start typing
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 4: AppImage Packaging
+**Goal**: Dictor ships as a self-contained AppImage that installs by download and runs on any supported Linux system
+**Depends on**: Phase 3
+**Requirements**: PKG-01
+**Success Criteria** (what must be TRUE):
+  1. The AppImage file runs on a clean Ubuntu 20.04 system (glibc 2.31) without any additional packages installed
+  2. All dictionary data is bundled inside the AppImage — no network call or external file is needed at runtime
+  3. Double-clicking the AppImage opens the Dictor window within 2 seconds with a populated, queryable dictionary
+**Plans**: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Data Foundation | 0/? | Not started | - |
+| 2. Search & Definition | 0/? | Not started | - |
+| 3. GUI & UX | 0/? | Not started | - |
+| 4. AppImage Packaging | 0/? | Not started | - |
