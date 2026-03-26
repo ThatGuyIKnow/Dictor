@@ -9,14 +9,20 @@ def test_ui_app_accepts_up_down_and_escape_keys() -> None:
     src = src_path.read_text(encoding="utf-8")
     tree = ast.parse(src, filename=str(src_path))
 
-    # Find: if e.key not in {...}: return
+    # Find: if <key> not in {...}: return
     allowed_sets: list[set[str]] = []
     for node in ast.walk(tree):
         if not isinstance(node, ast.Compare):
             continue
         if len(node.ops) != 1 or not isinstance(node.ops[0], ast.NotIn):
             continue
-        if not isinstance(node.left, ast.Attribute) or node.left.attr != "key":
+        if isinstance(node.left, ast.Attribute):
+            if node.left.attr != "key":
+                continue
+        elif isinstance(node.left, ast.Name):
+            if node.left.id != "key":
+                continue
+        else:
             continue
         if len(node.comparators) != 1:
             continue
@@ -33,7 +39,7 @@ def test_ui_app_accepts_up_down_and_escape_keys() -> None:
 
     assert allowed_sets, "Could not find the keyboard allowlist in src/ui/app.py"
     allowed = set().union(*allowed_sets)
-    assert {"Up", "Down", "Escape", "Esc"}.issubset(allowed)
+    assert {"Up", "Down", "Escape", "ArrowUp", "ArrowDown"}.issubset(allowed)
 
 
 def test_ui_app_suggestion_rows_are_clickable() -> None:

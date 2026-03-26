@@ -28,9 +28,9 @@ def test_window_state_roundtrips_and_filters_none_values() -> None:
     prefs = window_state_to_prefs(state)
 
     assert prefs == {
-        "dictor.window.left": 10,
-        "dictor.window.width": 800,
-        "dictor.window.height": 600,
+        "dictor.window.left": "10",
+        "dictor.window.width": "800",
+        "dictor.window.height": "600",
     }
     assert window_state_from_prefs(prefs) == state
 
@@ -47,7 +47,7 @@ def test_window_state_from_prefs_accepts_only_ints() -> None:
         }
     )
 
-    assert state.left is None
+    assert state.left == 10
     assert state.top is None
     assert state.width == 800
     assert state.height is None

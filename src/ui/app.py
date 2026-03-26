@@ -74,7 +74,7 @@ def main(page: ft.Page) -> None:
         # act as suggestion navigation without cursor jumps.
         val = cast(str, search.value) if search.value is not None else ""
         n = len(val)
-        search.selection = ft.TextSelection(start=n, end=n)
+        search.selection = ft.TextSelection(base_offset=n, extent_offset=n)
 
     def _render_suggestions() -> None:
         suggestions_view.controls.clear()
@@ -215,23 +215,30 @@ def main(page: ft.Page) -> None:
             status.update()
             return
 
-        if e.key not in {
+        key = e.key
+        # Flet key labels vary by platform/runtime.
+        key = {
+            "Arrow Down": "ArrowDown",
+            "Arrow Up": "ArrowUp",
+            "Esc": "Escape",
+        }.get(key, key)
+
+        if key not in {
             "ArrowUp",
             "ArrowDown",
             "Up",
             "Down",
             "Enter",
             "Escape",
-            "Esc",
         }:
             return
 
-        session.on_key(e.key, now_ms=now_ms())
+        session.on_key(key, now_ms=now_ms())
 
-        if e.key in {"Escape", "Esc"}:
+        if key == "Escape":
             search.value = ""
-            search.selection = ft.TextSelection(start=0, end=0)
-        elif e.key in {"ArrowUp", "ArrowDown", "Up", "Down"}:
+            search.selection = ft.TextSelection(base_offset=0, extent_offset=0)
+        elif key in {"ArrowUp", "ArrowDown", "Up", "Down"}:
             _keep_caret_at_end()
 
         _render_all()
@@ -271,9 +278,8 @@ def main(page: ft.Page) -> None:
     page.run_task(_apply_prefs_on_startup)
 
     async def _persist_theme() -> None:
-        await page.shared_preferences.set(
-            THEME_MODE_KEY, theme_mode_to_pref(page.theme_mode)
-        )
+        mode = page.theme_mode or ft.ThemeMode.DARK
+        await page.shared_preferences.set(THEME_MODE_KEY, theme_mode_to_pref(mode))
 
     def on_theme_toggle(_: ft.ControlEvent) -> None:
         page.theme_mode = (
