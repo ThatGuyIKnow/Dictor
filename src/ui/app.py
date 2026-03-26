@@ -69,6 +69,13 @@ def main(page: ft.Page) -> None:
     def _set_status(text: str) -> None:
         status.value = text
 
+    def _keep_caret_at_end() -> None:
+        # Arrow keys move the caret inside TextField; keep it pinned so arrows can
+        # act as suggestion navigation without cursor jumps.
+        val = cast(str, search.value) if search.value is not None else ""
+        n = len(val)
+        search.selection = ft.TextSelection(start=n, end=n)
+
     def _render_suggestions() -> None:
         suggestions_view.controls.clear()
 
@@ -77,6 +84,22 @@ def main(page: ft.Page) -> None:
 
         for idx, sug in enumerate(session.results.suggestions[:10]):
             selected = session.selected_index == idx
+
+            def _on_suggestion_click(_: ft.ControlEvent, *, _idx: int = idx) -> None:
+                if session is None or session.results is None:
+                    return
+                session.selected_index = _idx
+                session.on_key("Enter", now_ms=now_ms())
+                _render_all()
+                page.update()
+
+                async def _refocus() -> None:
+                    await search.focus()
+                    _keep_caret_at_end()
+                    page.update()
+
+                page.run_task(_refocus)
+
             suggestions_view.controls.append(
                 ft.Container(
                     padding=ft.padding.symmetric(horizontal=10, vertical=6),
@@ -85,6 +108,8 @@ def main(page: ft.Page) -> None:
                         if selected
                         else None
                     ),
+                    ink=True,
+                    on_click=_on_suggestion_click,
                     content=ft.Row(
                         controls=[
                             ft.Text(
@@ -190,13 +215,24 @@ def main(page: ft.Page) -> None:
             status.update()
             return
 
-        if e.key not in {"ArrowUp", "ArrowDown", "Enter", "Escape"}:
+        if e.key not in {
+            "ArrowUp",
+            "ArrowDown",
+            "Up",
+            "Down",
+            "Enter",
+            "Escape",
+            "Esc",
+        }:
             return
 
         session.on_key(e.key, now_ms=now_ms())
 
-        if e.key == "Escape":
+        if e.key in {"Escape", "Esc"}:
             search.value = ""
+            search.selection = ft.TextSelection(start=0, end=0)
+        elif e.key in {"ArrowUp", "ArrowDown", "Up", "Down"}:
+            _keep_caret_at_end()
 
         _render_all()
         page.update()
