@@ -12,11 +12,11 @@ Instant offline word lookup with fuzzy spell correction — no internet, no fric
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Offline local dictionary database bundled with the app (Validated in Phase 1: Data Foundation)
+- [x] App starts in under 2 seconds on a modern Linux desktop (Validated in Phase 1: Data Foundation)
 
 ### Active
 
-- [ ] Offline local dictionary database bundled with the app
 - [ ] Flet-based GUI — compact form factor similar to a calculator app
 - [ ] Live search: results update as the user types (no submit button required)
 - [ ] Fuzzy spell correction: show ranked list of close matches when input is misspelled
@@ -35,12 +35,13 @@ Instant offline word lookup with fuzzy spell correction — no internet, no fric
 
 ## Context
 
-- Project bootstrapped with `uv` and `pyproject.toml` (Python 3.13+)
-- Entry point is `main.py` — currently a stub, ready to be replaced
-- No external dependencies yet; Flet and a dictionary library need to be added
-- Offline dictionary source to be researched — candidates include WordNet (NLTK), the `english-words` package, or bundled SQLite from Wiktionary/OPTED
-- Fuzzy matching library candidates: `rapidfuzz`, `difflib` (stdlib), or `pyspellchecker`
-- AppImage tooling candidates: `briefcase` (BeeWare), `pyinstaller` + `appimagetool`, or Flet's built-in packaging
+- Project bootstrapped with `uv` and `pyproject.toml` (requires Python 3.13+)
+- Entry point is `main.py` (minimal Flet app, async-only background loading)
+- Offline dictionary is bundled as `src/assets/dictionary.db` (WordNet via `wn`), with `src/assets/wordlist.txt` for fast startup
+- Core data access lives in `src/dictionary.py` (`DictionaryStore`)
+- Build-time DB builder: `data/build_db.py`; runtime verifiers/bench: `scripts/verify_db.py`, `scripts/bench_startup.py`
+- Fuzzy matching planned for Phase 2 (likely `rapidfuzz`)
+- AppImage packaging planned for Phase 4 (tooling to be validated on Ubuntu 20.04)
 
 ## Constraints
 
@@ -53,10 +54,11 @@ Instant offline word lookup with fuzzy spell correction — no internet, no fric
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Offline dictionary | User chose local dict; internet not required | — Pending |
+| Offline dictionary | User chose local dict; internet not required | Use WordNet via `wn`; bundle SQLite DB + wordlist sidecar in `src/assets/` |
 | Fuzzy suggestions over auto-correct | User preference; less surprising behavior | — Pending |
 | AppImage distribution | Portable, no system install needed for Linux users | — Pending |
-| Flet for GUI | User specified; Python-native, cross-platform capable | — Pending |
+| Flet for GUI | User specified; Python-native, cross-platform capable | Minimal async-only smoke UI in Phase 1; full UX in Phase 3 |
+| Async-only event model | Avoid packaging/runtime deadlocks from threads | Use `page.run_task()` + `asyncio.to_thread()`; avoid `threading.Thread` |
 
 ## Evolution
 
@@ -76,4 +78,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after initialization*
+*Last updated: 2026-03-26 after Phase 1 completion*
