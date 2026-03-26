@@ -47,7 +47,7 @@ Plans:
 - [x] 02-search-definition-02-PLAN.md — Definition payload completeness (synonyms/antonyms) + DefinitionService
 - [x] 02-search-definition-03-PLAN.md — Headless debounce + keyboard navigation session (GUI-free)
 - [x] 02-search-definition-04-PLAN.md — Fix fuzzy ranking quality on bundled wordlist + benchmark misspelling path
-- [ ] 02-search-definition-05-PLAN.md — Fix example sentence extraction + strengthen bundled-asset verification
+- [x] 02-search-definition-05-PLAN.md — Fix example sentence extraction + strengthen bundled-asset verification
 
 ### Phase 3: GUI & UX
 **Goal**: Users experience the full Dictor interface — compact window, live search, readable definitions, and keyboard control
