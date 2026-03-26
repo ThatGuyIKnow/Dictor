@@ -65,7 +65,7 @@ Each task was committed atomically:
 1. **Task 1 (RED): Add src/ui/prefs.py with stable keys and pure serialization helpers** - `8b1cbf4` (test)
 2. **Task 1 (GREEN): Add src/ui/prefs.py with stable keys and pure serialization helpers** - `f74f3e1` (feat)
 
-**Plan metadata:** (added after execution)
+**Plan metadata:** `8bd8ce8` (docs)
 
 _Note: TDD tasks produce multiple commits (test → feat)._ 
 
