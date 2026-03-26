@@ -62,7 +62,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 03-gui-ux-01-PLAN.md — Tested plain-text definition formatter for clipboard
+- [x] 03-gui-ux-01-PLAN.md — Tested plain-text definition formatter for clipboard
 - [ ] 03-gui-ux-02-PLAN.md — Preferences helpers for theme + window state persistence
 - [ ] 03-gui-ux-03-PLAN.md — Flet UI wiring (live search + keyboard) + theme/window/copy UX requirements
 

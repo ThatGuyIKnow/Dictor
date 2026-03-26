@@ -23,7 +23,7 @@
 
 - [ ] **UX-01**: App supports dark mode (default dark or toggle)
 - [ ] **UX-02**: App remembers window position across launches
-- [ ] **UX-03**: User can copy the current definition to clipboard via a keyboard shortcut
+- [x] **UX-03**: User can copy the current definition to clipboard via a keyboard shortcut
 
 ### Data & Packaging
 
@@ -81,7 +81,7 @@ Explicitly excluded. Documented to prevent scope creep.
 | DEFN-04 | Phase 2 | Complete |
 | UX-01 | Phase 3 | Pending |
 | UX-02 | Phase 3 | Pending |
-| UX-03 | Phase 3 | Pending |
+| UX-03 | Phase 3 | Complete |
 | PKG-01 | Phase 4 | Pending |
 
 **Coverage:**
