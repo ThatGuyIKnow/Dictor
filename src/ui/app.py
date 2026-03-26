@@ -89,16 +89,19 @@ def main(page: ft.Page) -> None:
                 if session is None or session.results is None:
                     return
                 session.selected_index = _idx
-                session.on_key("Enter", now_ms=now_ms())
-                _render_all()
-                page.update()
 
-                async def _refocus() -> None:
+                async def _select_load_refocus() -> None:
+                    # Let the ink ripple finish before we replace controls.
+                    await asyncio.sleep(0.06)
+                    session.on_key("Enter", now_ms=now_ms())
+                    _render_all()
+                    page.update()
+
                     await search.focus()
                     _keep_caret_at_end()
                     page.update()
 
-                page.run_task(_refocus)
+                page.run_task(_select_load_refocus)
 
             suggestions_view.controls.append(
                 ft.Container(
