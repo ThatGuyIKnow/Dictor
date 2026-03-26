@@ -83,6 +83,49 @@ def main() -> int:
         )
         if not has_definition:
             return _fail("Lemma 'dog' payload contains no non-empty definition")
+
+        # Assert examples exist somewhere in the bundled DB.
+        like_pat = '%"examples":["%'
+        (entries_with_examples,) = conn.execute(
+            "SELECT COUNT(*) FROM entries WHERE payload_json LIKE ?",
+            (like_pat,),
+        ).fetchone()
+        entries_with_examples = int(entries_with_examples)
+        print(f"entries_with_examples={entries_with_examples}")
+        if entries_with_examples == 0:
+            return _fail(
+                "Bundled DB contains zero example sentences (expected at least one). "
+                "This blocks DEFN-03; rebuild assets after fixing build-time extraction."
+            )
+
+        row = conn.execute(
+            "SELECT lemma, payload_json FROM entries WHERE payload_json LIKE ? LIMIT 1",
+            (like_pat,),
+        ).fetchone()
+        if row is None:
+            return _fail("Expected at least one entry with examples, but none found")
+
+        example_lemma, example_payload_json = row
+        try:
+            example_payload = json.loads(example_payload_json)
+        except Exception as exc:  # noqa: BLE001
+            return _fail(
+                f"Failed to parse example payload_json for lemma={example_lemma!r}: {exc!r}"
+            )
+
+        example_senses = example_payload.get("senses", [])
+        has_examples = any(
+            isinstance(s, dict)
+            and isinstance(s.get("examples"), list)
+            and any(isinstance(e, str) and e.strip() for e in s["examples"])
+            for s in example_senses
+        )
+        if not has_examples:
+            return _fail(
+                f"Example lemma payload had examples-like JSON but no non-empty examples: {example_lemma}"
+            )
+
+        print(f"example_lemma={example_lemma}")
     finally:
         conn.close()
 

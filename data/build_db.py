@@ -125,11 +125,42 @@ def _iter_sense_rows(
         )
         definition = str(definition_val) if definition_val is not None else None
 
-        examples = sense.examples()
-        if examples is None:
-            examples = []
+        # Robust example extraction: WordNet may attach examples to either
+        # the Sense or the Synset depending on lexicon implementation.
+        examples_srcs: list[object] = []
+        for obj in (sense, synset):
+            try:
+                examples_attr = getattr(obj, "examples", None)
+                if examples_attr is None:
+                    continue
+                examples_val = _maybe_call(examples_attr)
+            except Exception:  # noqa: BLE001 - wn may raise custom errors
+                continue
+            if examples_val is not None:
+                examples_srcs.append(examples_val)
 
-        yield (str(pos), definition, [str(e) for e in examples if e])
+        examples: list[str] = []
+        for src in examples_srcs:
+            # Strings are iterable but represent a single example.
+            if isinstance(src, (str, bytes)):
+                s = str(src)
+                if s:
+                    examples.append(s)
+                continue
+
+            if isinstance(src, Iterable):
+                for item in src:
+                    if not item:
+                        continue
+                    s = str(item)
+                    if s:
+                        examples.append(s)
+            else:
+                s = str(src)
+                if s:
+                    examples.append(s)
+
+        yield (str(pos), definition, sorted(set(examples)))
 
 
 def _build_payloads(
