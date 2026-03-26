@@ -44,7 +44,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 02-search-definition-01-PLAN.md — Rapidfuzz-based fuzzy suggestion engine + benchmark
-- [ ] 02-search-definition-02-PLAN.md — Definition payload completeness (synonyms/antonyms) + DefinitionService
+- [x] 02-search-definition-02-PLAN.md — Definition payload completeness (synonyms/antonyms) + DefinitionService
 - [ ] 02-search-definition-03-PLAN.md — Headless debounce + keyboard navigation session (GUI-free)
 
 ### Phase 3: GUI & UX

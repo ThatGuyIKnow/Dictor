@@ -14,10 +14,10 @@
 
 ### Definition
 
-- [ ] **DEFN-01**: Selected word's definition shows part of speech (noun, verb, adj, adv)
-- [ ] **DEFN-02**: Selected word's definition shows all numbered senses (multiple meanings)
-- [ ] **DEFN-03**: Selected word's definition shows example sentences from WordNet where available
-- [ ] **DEFN-04**: Selected word's definition shows synonyms and antonyms from WordNet where available
+- [x] **DEFN-01**: Selected word's definition shows part of speech (noun, verb, adj, adv)
+- [x] **DEFN-02**: Selected word's definition shows all numbered senses (multiple meanings)
+- [x] **DEFN-03**: Selected word's definition shows example sentences from WordNet where available
+- [x] **DEFN-04**: Selected word's definition shows synonyms and antonyms from WordNet where available
 
 ### Window / UX
 
@@ -75,10 +75,10 @@ Explicitly excluded. Documented to prevent scope creep.
 | SRCH-02 | Phase 2 | Complete |
 | SRCH-03 | Phase 2 | Complete |
 | SRCH-04 | Phase 2 | Pending |
-| DEFN-01 | Phase 2 | Pending |
-| DEFN-02 | Phase 2 | Pending |
-| DEFN-03 | Phase 2 | Pending |
-| DEFN-04 | Phase 2 | Pending |
+| DEFN-01 | Phase 2 | Complete |
+| DEFN-02 | Phase 2 | Complete |
+| DEFN-03 | Phase 2 | Complete |
+| DEFN-04 | Phase 2 | Complete |
 | UX-01 | Phase 3 | Pending |
 | UX-02 | Phase 3 | Pending |
 | UX-03 | Phase 3 | Pending |
