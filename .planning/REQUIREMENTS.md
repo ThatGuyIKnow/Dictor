@@ -7,10 +7,10 @@
 
 ### Search
 
-- [ ] **SRCH-01**: User can type a word and see the suggestions list update live (after 2 characters, ~150ms debounce)
+- [x] **SRCH-01**: User can type a word and see the suggestions list update live (after 2 characters, ~150ms debounce)
 - [x] **SRCH-02**: User sees a ranked list of fuzzy spelling suggestions when no exact match is found
 - [x] **SRCH-03**: Correct canonical spelling is prominently displayed when a fuzzy match fires
-- [ ] **SRCH-04**: User can navigate the suggestions list with arrow keys, select with Enter, and clear the field with Escape
+- [x] **SRCH-04**: User can navigate the suggestions list with arrow keys, select with Enter, and clear the field with Escape
 
 ### Definition
 
@@ -71,10 +71,10 @@ Explicitly excluded. Documented to prevent scope creep.
 |-------------|-------|--------|
 | DATA-01 | Phase 1 | Complete |
 | DATA-02 | Phase 1 | Complete |
-| SRCH-01 | Phase 2 | Pending |
+| SRCH-01 | Phase 2 | Complete |
 | SRCH-02 | Phase 2 | Complete |
 | SRCH-03 | Phase 2 | Complete |
-| SRCH-04 | Phase 2 | Pending |
+| SRCH-04 | Phase 2 | Complete |
 | DEFN-01 | Phase 2 | Complete |
 | DEFN-02 | Phase 2 | Complete |
 | DEFN-03 | Phase 2 | Complete |
