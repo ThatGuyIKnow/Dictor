@@ -1,0 +1,96 @@
+# Requirements: Dictor
+
+**Defined:** 2026-03-26
+**Core Value:** Instant offline word lookup with fuzzy spell correction — no internet, no friction.
+
+## v1 Requirements
+
+### Search
+
+- [ ] **SRCH-01**: User can type a word and see the suggestions list update live (after 2 characters, ~150ms debounce)
+- [ ] **SRCH-02**: User sees a ranked list of fuzzy spelling suggestions when no exact match is found
+- [ ] **SRCH-03**: Correct canonical spelling is prominently displayed when a fuzzy match fires
+- [ ] **SRCH-04**: User can navigate the suggestions list with arrow keys, select with Enter, and clear the field with Escape
+
+### Definition
+
+- [ ] **DEFN-01**: Selected word's definition shows part of speech (noun, verb, adj, adv)
+- [ ] **DEFN-02**: Selected word's definition shows all numbered senses (multiple meanings)
+- [ ] **DEFN-03**: Selected word's definition shows example sentences from WordNet where available
+- [ ] **DEFN-04**: Selected word's definition shows synonyms and antonyms from WordNet where available
+
+### Window / UX
+
+- [ ] **UX-01**: App supports dark mode (default dark or toggle)
+- [ ] **UX-02**: App remembers window position across launches
+- [ ] **UX-03**: User can copy the current definition to clipboard via a keyboard shortcut
+
+### Data & Packaging
+
+- [ ] **DATA-01**: App bundles an offline dictionary database (WordNet via `wn` package) — no internet required at runtime
+- [ ] **DATA-02**: App starts in under 2 seconds on a modern Linux desktop
+- [ ] **PKG-01**: App is distributed as a self-contained AppImage for Linux
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Polish
+
+- **UX-04**: Highlight matched substring (bold/color) within each suggestion item
+- **UX-05**: Always-on-top window option for use alongside other apps
+- **DEFN-05**: Hypernym / word hierarchy display (e.g., "a dog is a kind of canine") — WordNet data
+
+### Extended Data
+
+- **DATA-03**: IPA or phonetic pronunciation data
+- **DATA-04**: Etymology display (requires additional data source — not in WordNet)
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Online dictionary API | User explicitly chose offline-first; adds network failure modes |
+| Auto-correct (silent spelling fix) | User chose fuzzy suggestions over silent auto-correct |
+| Bookmarks / word history | Shifts identity from lookup tool to study app; not requested |
+| Text-to-speech | Hardware/driver dependency; not requested |
+| Tabbed browsing | GoldenDict feature for multi-dict power users; contradicts compact form |
+| Multi-dictionary format support | Dictor bundles one dict; not a GoldenDict replacement |
+| Word of the Day | Notification/scheduling complexity; not requested |
+| Splash screen | Adds perceived startup latency; antithetical to "instant" core value |
+| Animations on definition render | Latency disguised as polish; definitions must appear immediately |
+| Settings panel with many options | GoldenDict's Achilles heel; fewer than 5 settings max |
+| User accounts / cloud sync | Nonsensical for a local tool |
+| Thesaurus navigation (clicking synonyms navigates) | Turns lookup tool into navigation maze; show synonyms as copyable text only |
+
+## Traceability
+
+Populated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| SRCH-01 | — | Pending |
+| SRCH-02 | — | Pending |
+| SRCH-03 | — | Pending |
+| SRCH-04 | — | Pending |
+| DEFN-01 | — | Pending |
+| DEFN-02 | — | Pending |
+| DEFN-03 | — | Pending |
+| DEFN-04 | — | Pending |
+| UX-01 | — | Pending |
+| UX-02 | — | Pending |
+| UX-03 | — | Pending |
+| DATA-01 | — | Pending |
+| DATA-02 | — | Pending |
+| PKG-01 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 14 total
+- Mapped to phases: 0
+- Unmapped: 14 ⚠️ (will be resolved in roadmap)
+
+---
+*Requirements defined: 2026-03-26*
+*Last updated: 2026-03-26 after initial definition*
