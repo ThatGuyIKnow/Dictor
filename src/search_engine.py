@@ -44,15 +44,34 @@ class SearchEngine:
                 query=query, canonical=query_norm, suggestions=suggestions
             )
 
+        candidate_limit = max(limit * 10, 50)
         matches = process.extract(
             query_norm,
             self._wordlist,
             scorer=fuzz.WRatio,
-            limit=limit,
+            limit=candidate_limit,
         )
 
+        q_len = len(query_norm)
+        if q_len <= 4:
+            min_len = 2
+        else:
+            min_len = max(3, q_len - 4)
+
+        filtered: list[tuple[str, float]] = [
+            (match, float(score))
+            for match, score, _ in matches
+            if len(match) >= min_len and float(score) >= 60.0
+        ]
+        if not filtered:
+            filtered = [
+                (match, float(score)) for match, score, _ in matches if len(match) >= 2
+            ]
+
+        filtered.sort(key=lambda item: (-item[1], item[0]))
+        filtered = filtered[:limit]
         suggestions = [
-            Suggestion(lemma=match, score=float(score)) for match, score, _ in matches
+            Suggestion(lemma=match, score=score) for match, score in filtered
         ]
         canonical = suggestions[0].lemma if suggestions else None
         return SearchResults(
