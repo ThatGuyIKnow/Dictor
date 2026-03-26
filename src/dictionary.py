@@ -93,8 +93,7 @@ class DictionaryStore:
                     w = line.strip("\n").strip()
                     if w:
                         words.append(w)
-            # wordlist.txt is written in sorted order, but enforce it for safety.
-            words.sort()
+            # wordlist.txt is written in sorted order by build_db.py.
             self._wordlist_cache = words
             return words
 
