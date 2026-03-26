@@ -69,7 +69,7 @@ Each task was committed atomically:
    - `2153107` (test, RED)
    - `9a6b17d` (feat, GREEN)
 
-**Plan metadata:** _pending_ (docs: complete plan)
+**Plan metadata:** `93a6357` (docs: complete plan)
 
 ## Files Created/Modified
 
