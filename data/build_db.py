@@ -72,10 +72,48 @@ class _SenseAgg:
     examples: set[str]
 
 
-def _iter_sense_rows(word) -> Iterable[tuple[str, str | None, list[str]]]:
+def _iter_sense_rows(
+    word,
+    *,
+    synonyms: set[str] | None = None,
+    antonyms: set[str] | None = None,
+) -> Iterable[tuple[str, str | None, list[str]]]:
     # Word API per wn docs: word.senses() -> list[Sense]
     for sense in word.senses():
         synset = sense.synset()
+
+        if synonyms is not None:
+            try:
+                synset_words_attr = getattr(synset, "words", None)
+                synset_words = _maybe_call(synset_words_attr)
+            except Exception:  # noqa: BLE001 - wn may raise custom errors
+                synset_words = None
+
+            if synset_words and isinstance(synset_words, Iterable):
+                for w in synset_words:
+                    try:
+                        lemma_attr = getattr(w, "lemma", None)
+                        lemma_val = _maybe_call(lemma_attr)
+                    except Exception:  # noqa: BLE001
+                        continue
+                    if lemma_val:
+                        synonyms.add(str(lemma_val))
+
+        if antonyms is not None:
+            try:
+                related = sense.get_related("antonym")
+            except Exception:  # noqa: BLE001
+                related = None
+
+            if related and isinstance(related, Iterable):
+                for rel in related:
+                    try:
+                        rel_word = rel.word()
+                        rel_lemma = rel_word.lemma()
+                    except Exception:  # noqa: BLE001
+                        continue
+                    if rel_lemma:
+                        antonyms.add(str(rel_lemma))
         pos = getattr(synset, "pos", None)
         pos = _maybe_call(pos)
         if pos is None:
@@ -96,9 +134,11 @@ def _iter_sense_rows(word) -> Iterable[tuple[str, str | None, list[str]]]:
 
 def _build_payloads(
     en: wn.Wordnet, *, sample: int | None
-) -> tuple[dict[str, list[dict]], list[str]]:
-    """Return mapping lemma -> senses payload list and a sorted lemma list."""
+) -> tuple[dict[str, dict], list[str]]:
+    """Return mapping lemma -> JSON payload dict and a sorted lemma list."""
     lemma_to_senses: dict[str, dict[tuple[str, str | None], _SenseAgg]] = {}
+    lemma_to_synonyms: dict[str, set[str]] = {}
+    lemma_to_antonyms: dict[str, set[str]] = {}
     all_lemmas: set[str] = set()
 
     if sample is not None:
@@ -115,7 +155,11 @@ def _build_payloads(
             if lemma not in sample_lemmas:
                 continue
             senses_by_key = lemma_to_senses.setdefault(lemma, {})
-            for pos, definition, examples in _iter_sense_rows(word):
+            syn_set = lemma_to_synonyms.setdefault(lemma, set())
+            ant_set = lemma_to_antonyms.setdefault(lemma, set())
+            for pos, definition, examples in _iter_sense_rows(
+                word, synonyms=syn_set, antonyms=ant_set
+            ):
                 key = (pos, definition)
                 agg = senses_by_key.get(key)
                 if agg is None:
@@ -129,7 +173,11 @@ def _build_payloads(
             lemma = word.lemma()
             all_lemmas.add(lemma)
             senses_by_key = lemma_to_senses.setdefault(lemma, {})
-            for pos, definition, examples in _iter_sense_rows(word):
+            syn_set = lemma_to_synonyms.setdefault(lemma, set())
+            ant_set = lemma_to_antonyms.setdefault(lemma, set())
+            for pos, definition, examples in _iter_sense_rows(
+                word, synonyms=syn_set, antonyms=ant_set
+            ):
                 key = (pos, definition)
                 agg = senses_by_key.get(key)
                 if agg is None:
@@ -139,7 +187,7 @@ def _build_payloads(
 
         final_lemmas = sorted(all_lemmas)
 
-    payloads: dict[str, list[dict]] = {}
+    payloads: dict[str, dict] = {}
     for lemma in final_lemmas:
         senses_by_key = lemma_to_senses.get(lemma, {})
         senses_list: list[dict] = []
@@ -153,7 +201,12 @@ def _build_payloads(
                     "examples": sorted(agg.examples),
                 }
             )
-        payloads[lemma] = senses_list
+        payloads[lemma] = {
+            "lemma": lemma,
+            "senses": senses_list,
+            "synonyms": sorted(lemma_to_synonyms.get(lemma, set())),
+            "antonyms": sorted(lemma_to_antonyms.get(lemma, set())),
+        }
 
     return payloads, final_lemmas
 
@@ -169,7 +222,7 @@ def _init_schema(conn: sqlite3.Connection) -> None:
     )
 
 
-def _write_db(db_path: str, payloads: dict[str, list[dict]], *, lexicon: str) -> int:
+def _write_db(db_path: str, payloads: dict[str, dict], *, lexicon: str) -> int:
     os.makedirs(os.path.dirname(os.path.abspath(db_path)), exist_ok=True)
 
     # Write to a temp file then replace for atomic-ish updates.
@@ -190,7 +243,7 @@ def _write_db(db_path: str, payloads: dict[str, list[dict]], *, lexicon: str) ->
             # Insert in deterministic order.
             rows: list[tuple[str, str]] = []
             for lemma in sorted(payloads.keys()):
-                payload = {"lemma": lemma, "senses": payloads[lemma]}
+                payload = payloads[lemma]
                 rows.append(
                     (
                         lemma,

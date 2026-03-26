@@ -59,6 +59,23 @@ def main() -> int:
         if not isinstance(senses, list) or not senses:
             return _fail("Lemma 'dog' has no senses payload")
 
+        if "synonyms" not in payload or "antonyms" not in payload:
+            return _fail("Lemma 'dog' payload missing synonyms/antonyms keys")
+
+        synonyms = payload.get("synonyms")
+        if not isinstance(synonyms, list) or not synonyms:
+            return _fail("Lemma 'dog' payload synonyms is not a non-empty list")
+        if not all(isinstance(s, str) for s in synonyms):
+            return _fail("Lemma 'dog' payload synonyms contains non-string items")
+        if "domestic dog" not in synonyms:
+            return _fail("Lemma 'dog' payload synonyms missing: domestic dog")
+
+        antonyms = payload.get("antonyms")
+        if not isinstance(antonyms, list):
+            return _fail("Lemma 'dog' payload antonyms is not a list")
+        if not all(isinstance(a, str) for a in antonyms):
+            return _fail("Lemma 'dog' payload antonyms contains non-string items")
+
         has_definition = any(
             isinstance(s.get("definition"), str) and s["definition"].strip()
             for s in senses
