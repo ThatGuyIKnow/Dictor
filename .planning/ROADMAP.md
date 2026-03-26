@@ -13,7 +13,7 @@ Dictor is built data-first. Phase 1 establishes the offline dictionary database 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Data Foundation** - Offline dictionary database built, bundled, and accessible with sub-2s startup verified (completed 2026-03-26)
-- [ ] **Phase 2: Search & Definition** - Fuzzy search and full definition retrieval working with unit tests, no GUI dependency
+- [x] **Phase 2: Search & Definition** - Fuzzy search and full definition retrieval working with unit tests, no GUI dependency
 - [ ] **Phase 3: GUI & UX** - Flet window delivers the complete user experience with keyboard nav, dark mode, and UX polish
 - [ ] **Phase 4: AppImage Packaging** - Self-contained AppImage runs on a clean Linux system without installation
 
@@ -64,7 +64,7 @@ Plans:
 Plans:
 - [x] 03-gui-ux-01-PLAN.md — Tested plain-text definition formatter for clipboard
 - [x] 03-gui-ux-02-PLAN.md — Preferences helpers for theme + window state persistence
-- [ ] 03-gui-ux-03-PLAN.md — Flet UI wiring (live search + keyboard) + theme/window/copy UX requirements
+- [ ] 03-gui-ux-03-PLAN.md — Flet UI wiring (live search + keyboard) + theme/window/copy UX requirements (pending re-verify after crash fix b11498c)
 
 ### Phase 4: AppImage Packaging
 **Goal**: Dictor ships as a self-contained AppImage that installs by download and runs on any supported Linux system
@@ -84,6 +84,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Data Foundation | 3/3 | Complete   | 2026-03-26 |
-| 2. Search & Definition | 0/? | Not started | - |
-| 3. GUI & UX | 0/? | Not started | - |
+| 2. Search & Definition | 5/5 | Complete | 2026-03-26 |
+| 3. GUI & UX | 2/3 | In Progress | - |
 | 4. AppImage Packaging | 0/? | Not started | - |
