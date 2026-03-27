@@ -27,8 +27,16 @@ echo "Building Dictor AppImage using $UBUNTU_IMAGE via $DOCKER_BIN" >&2
 
     apt-get update
     apt-get install -y --no-install-recommends \
-      ca-certificates curl git unzip xz-utils file \
-      clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+      ca-certificates curl git unzip xz-utils file gpg wget \
+      clang llvm lld ninja-build pkg-config libgtk-3-dev liblzma-dev
+    # Ubuntu 20.04 ships CMake 3.16; serious_python_linux requires >= 3.18.
+    # Install a newer CMake from Kitware's official APT repo.
+    wget -qO- https://apt.kitware.com/keys/kitware-archive-latest.asc \
+      | gpg --dearmor > /usr/share/keyrings/kitware-archive-keyring.gpg
+    echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ focal main' \
+      > /etc/apt/sources.list.d/kitware.list
+    apt-get update
+    apt-get install -y --no-install-recommends cmake
     rm -rf /var/lib/apt/lists/*
 
     # Install uv (Astral) and a compatible Python.
@@ -40,6 +48,13 @@ echo "Building Dictor AppImage using $UBUNTU_IMAGE via $DOCKER_BIN" >&2
     uv python install 3.13
 
     uv sync --frozen
+
+    git config --global --add safe.directory '*'
+
+    # Remove stale Flutter build artifacts so flet initialises a fresh project.
+    # build/.hash stores template hashes; if present with no build/flutter flet
+    # skips project creation entirely, causing package_python_app to fail.
+    rm -rf /work/build/flutter /work/build/.hash
 
     mkdir -p \"\$DIST_DIR\" \"\$FLET_OUT_DIR\"
     uv run flet build linux --yes --compile-app --compile-packages --cleanup-app --cleanup-packages --project dictor --product Dictor --artifact Dictor -o \"\$FLET_OUT_DIR\" .
