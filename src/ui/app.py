@@ -54,6 +54,7 @@ def main(page: ft.Page) -> None:
     search = ft.TextField(
         hint_text="Type a word…",
         autofocus=True,
+        expand=True,
     )
 
     def _set_status(text: str) -> None:
@@ -132,6 +133,9 @@ def main(page: ft.Page) -> None:
         icon=ft.Icons.DARK_MODE,
         tooltip="Toggle theme",
     )
+
+    LEFT_BG_DARK = ft.Colors.with_opacity(0.92, ft.Colors.BLACK)
+    LEFT_BG_LIGHT = ft.Colors.with_opacity(0.04, ft.Colors.BLACK)
 
     def _render_suggestions() -> None:
         # Pre-created stable 10-row suggestions list (update in-place).
@@ -315,8 +319,6 @@ def main(page: ft.Page) -> None:
 
         page.update()
 
-    page.run_task(_apply_prefs_on_startup)
-
     async def _persist_theme() -> None:
         mode = page.theme_mode or ft.ThemeMode.DARK
         await page.shared_preferences.set(THEME_MODE_KEY, theme_mode_to_pref(mode))
@@ -333,6 +335,7 @@ def main(page: ft.Page) -> None:
             else ft.Icons.LIGHT_MODE
         )
         page.run_task(_persist_theme)
+        _apply_left_panel_theme()
         page.update()
 
     theme_toggle.on_click = on_theme_toggle
@@ -397,11 +400,28 @@ def main(page: ft.Page) -> None:
                 page.update()
 
     # Layout
+    left_header = ft.Container(
+        padding=ft.padding.symmetric(horizontal=8, vertical=8),
+        content=ft.Row(controls=[search, theme_toggle], spacing=6),
+    )
+
+    left_content = ft.Column(
+        controls=[
+            left_header,
+            ft.Container(
+                content=suggestions_view,
+                expand=True,
+                padding=ft.padding.only(left=0, right=0, top=0, bottom=0),
+            ),
+        ],
+        spacing=0,
+        expand=True,
+    )
+
     left_panel = ft.Container(
-        content=suggestions_view,
-        bgcolor=ft.Colors.with_opacity(0.92, ft.Colors.BLACK),
+        content=left_content,
+        bgcolor=LEFT_BG_DARK,
         border=ft.border.all(1, ft.Colors.with_opacity(0.15, ft.Colors.GREY)),
-        border_radius=ft.border_radius.only(bottom_left=10, bottom_right=10),
         clip_behavior=ft.ClipBehavior.HARD_EDGE,
         expand=1,
     )
@@ -409,18 +429,38 @@ def main(page: ft.Page) -> None:
     right_panel = ft.Container(
         content=definition_view,
         border=ft.border.all(1, ft.Colors.with_opacity(0.10, ft.Colors.GREY)),
-        border_radius=ft.border_radius.only(bottom_left=10, bottom_right=10),
         expand=2,
     )
 
+    body = ft.Container(
+        content=ft.Row(
+            controls=[left_panel, right_panel],
+            expand=True,
+            spacing=10,
+        ),
+        border_radius=ft.border_radius.only(
+            top_left=10,
+            top_right=10,
+            bottom_left=10,
+            bottom_right=10,
+        ),
+        clip_behavior=ft.ClipBehavior.HARD_EDGE,
+        expand=True,
+    )
+
+    def _apply_left_panel_theme() -> None:
+        # Ensure left panel is readable in both dark/light theme modes.
+        is_light = page.theme_mode == ft.ThemeMode.LIGHT
+        left_panel.bgcolor = LEFT_BG_LIGHT if is_light else LEFT_BG_DARK
+        lemma_color = ft.Colors.BLACK if is_light else ft.Colors.WHITE
+        score_color = ft.Colors.GREY_700 if is_light else ft.Colors.GREY_400
+        for r in suggestion_rows:
+            r.lemma.color = lemma_color
+            r.score.color = score_color
+
     root = ft.Column(
         controls=[
-            ft.Row(controls=[search, theme_toggle]),
-            ft.Row(
-                controls=[left_panel, right_panel],
-                expand=True,
-                spacing=10,
-            ),
+            body,
             status,
         ],
         expand=True,
@@ -428,6 +468,11 @@ def main(page: ft.Page) -> None:
     )
 
     page.add(root)
+
+    _apply_left_panel_theme()
+
+    # Apply preferences after the controls exist.
+    page.run_task(_apply_prefs_on_startup)
 
     # Background initialization.
     page.run_task(load_dictionary)
