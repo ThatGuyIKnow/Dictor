@@ -9,7 +9,7 @@ import pytest
 from src.definition import DefinitionService
 from src.dictionary import DictionaryStore
 from src.search_engine import SearchEngine
-from src.search_session import SearchSession
+from src.search_session import SearchSession, SearchSessionConfig
 
 
 def _create_fixture_db(db_path: Path) -> None:
@@ -91,6 +91,30 @@ def test_poll_after_debounce_returns_results_with_canonical_spelling(
     assert _session.poll(now_ms=1150) is True
     assert _session.results is not None
     assert _session.results.canonical == "definition"
+
+
+def test_auto_preview_top_populates_definition_after_debounce_without_selection(
+    tmp_path: Path,
+) -> None:
+    db_path = tmp_path / "fixture.db"
+    _create_fixture_db(db_path)
+
+    store = DictionaryStore(str(db_path))
+    definitions = DefinitionService(store)
+    engine = SearchEngine(["definition", "definite", "deflation", "destination"])
+
+    session = SearchSession(
+        engine=engine,
+        definitions=definitions,
+        config=SearchSessionConfig(auto_preview_top=True),
+    )
+
+    session.on_text_changed("definaton", now_ms=0)
+
+    assert session.poll(now_ms=150) is True
+    assert session.definition is not None
+    assert session.definition.lemma == "definition"
+    assert session.selected_lemma is None
 
 
 def test_arrow_keys_navigate_suggestions_clamped(_session: SearchSession) -> None:
