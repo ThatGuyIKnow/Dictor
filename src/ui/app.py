@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+from dataclasses import dataclass
 import time
 from typing import cast
 
@@ -9,7 +10,7 @@ import flet as ft
 from src.dictionary import DictionaryStore
 from src.definition import DefinitionEntry, DefinitionService
 from src.search_engine import SearchEngine
-from src.search_session import SearchSession
+from src.search_session import SearchSession, SearchSessionConfig
 from src.ui.definition_text import format_definition_for_clipboard
 from src.ui.prefs import (
     THEME_MODE_KEY,
@@ -22,6 +23,13 @@ from src.ui.prefs import (
     window_state_from_prefs,
     window_state_to_prefs,
 )
+
+
+@dataclass
+class _SuggestionRow:
+    container: ft.Container
+    lemma: ft.Text
+    score: ft.Text
 
 
 def main(page: ft.Page) -> None:
@@ -46,12 +54,69 @@ def main(page: ft.Page) -> None:
         autofocus=True,
     )
 
-    suggestions_view = ft.ListView(
+    def _set_status(text: str) -> None:
+        status.value = text
+
+    async def _copy_definition_to_clipboard(text: str) -> None:
+        await page.clipboard.set(text)
+
+    def _keep_caret_at_end() -> None:
+        # Arrow keys move the caret inside TextField; keep it pinned so arrows can
+        # act as suggestion navigation without cursor jumps.
+        val = cast(str, search.value) if search.value is not None else ""
+        n = len(val)
+        search.selection = ft.TextSelection(base_offset=n, extent_offset=n)
+
+    def _on_suggestion_click(e: ft.ControlEvent) -> None:
+        nonlocal session
+        if session is None or session.results is None:
+            return
+        idx = e.control.data
+        if not isinstance(idx, int):
+            return
+
+        session.selected_index = idx
+
+        async def _select_load_refocus() -> None:
+            # Let the ink ripple finish before we replace controls.
+            await asyncio.sleep(0.06)
+            session.on_key("Enter", now_ms=now_ms())
+            _render_all()
+            page.update()
+
+            await search.focus()
+            _keep_caret_at_end()
+            page.update()
+
+        page.run_task(_select_load_refocus)
+
+    suggestion_rows: list[_SuggestionRow] = []
+    for i in range(10):
+        lemma = ft.Text(
+            "",
+            expand=True,
+            max_lines=1,
+            overflow=ft.TextOverflow.ELLIPSIS,
+        )
+        score = ft.Text(
+            "",
+            size=11,
+            color=ft.Colors.GREY_500,
+        )
+        row = ft.Container(
+            padding=ft.padding.symmetric(horizontal=10, vertical=6),
+            ink=True,
+            data=i,
+            visible=False,
+            on_click=_on_suggestion_click,
+            content=ft.Row(controls=[lemma, score]),
+        )
+        suggestion_rows.append(_SuggestionRow(container=row, lemma=lemma, score=score))
+
+    suggestions_view = ft.Column(
         spacing=0,
-        padding=0,
-        auto_scroll=False,
-        expand=False,
-        height=240,
+        controls=[r.container for r in suggestion_rows],
+        expand=True,
     )
 
     definition_view = ft.ListView(
@@ -66,69 +131,28 @@ def main(page: ft.Page) -> None:
         tooltip="Toggle theme",
     )
 
-    def _set_status(text: str) -> None:
-        status.value = text
-
-    def _keep_caret_at_end() -> None:
-        # Arrow keys move the caret inside TextField; keep it pinned so arrows can
-        # act as suggestion navigation without cursor jumps.
-        val = cast(str, search.value) if search.value is not None else ""
-        n = len(val)
-        search.selection = ft.TextSelection(base_offset=n, extent_offset=n)
-
     def _render_suggestions() -> None:
-        suggestions_view.controls.clear()
-
+        # Pre-created stable 10-row suggestions list (update in-place).
         if session is None or session.results is None:
+            for r in suggestion_rows:
+                r.container.visible = False
             return
 
-        for idx, sug in enumerate(session.results.suggestions[:10]):
-            selected = session.selected_index == idx
+        suggestions = session.results.suggestions[:10]
+        for idx in range(10):
+            r = suggestion_rows[idx]
+            if idx >= len(suggestions):
+                r.container.visible = False
+                continue
 
-            def _on_suggestion_click(_: ft.ControlEvent, *, _idx: int = idx) -> None:
-                if session is None or session.results is None:
-                    return
-                session.selected_index = _idx
-
-                async def _select_load_refocus() -> None:
-                    # Let the ink ripple finish before we replace controls.
-                    await asyncio.sleep(0.06)
-                    session.on_key("Enter", now_ms=now_ms())
-                    _render_all()
-                    page.update()
-
-                    await search.focus()
-                    _keep_caret_at_end()
-                    page.update()
-
-                page.run_task(_select_load_refocus)
-
-            suggestions_view.controls.append(
-                ft.Container(
-                    padding=ft.padding.symmetric(horizontal=10, vertical=6),
-                    bgcolor=(
-                        ft.Colors.with_opacity(0.16, ft.Colors.BLUE)
-                        if selected
-                        else None
-                    ),
-                    ink=True,
-                    on_click=_on_suggestion_click,
-                    content=ft.Row(
-                        controls=[
-                            ft.Text(
-                                sug.lemma,
-                                expand=True,
-                                max_lines=1,
-                                overflow=ft.TextOverflow.ELLIPSIS,
-                            ),
-                            ft.Text(
-                                f"{sug.score:.0f}",
-                                size=11,
-                                color=ft.Colors.GREY_500,
-                            ),
-                        ],
-                    ),
-                )
+            sug = suggestions[idx]
+            r.lemma.value = sug.lemma
+            r.score.value = f"{sug.score:.0f}"
+            r.container.visible = True
+            r.container.bgcolor = (
+                ft.Colors.with_opacity(0.18, ft.Colors.BLUE)
+                if session.selected_index == idx
+                else None
             )
 
     def _definition_to_controls(entry: DefinitionEntry) -> list[ft.Control]:
@@ -195,9 +219,6 @@ def main(page: ft.Page) -> None:
         page.update()
 
     search.on_change = on_change
-
-    async def _copy_definition_to_clipboard(text: str) -> None:
-        await page.clipboard.set(text)
 
     def on_keyboard(e: ft.KeyboardEvent) -> None:
         nonlocal session
@@ -335,7 +356,11 @@ def main(page: ft.Page) -> None:
         try:
             wordlist = await asyncio.to_thread(store.load_wordlist)
             engine = SearchEngine(wordlist)
-            session = SearchSession(engine=engine, definitions=definitions)
+            session = SearchSession(
+                engine=engine,
+                definitions=definitions,
+                config=SearchSessionConfig(auto_preview_top=True),
+            )
             _set_status("Ready")
 
             # Trigger a first render based on current query.
@@ -355,19 +380,29 @@ def main(page: ft.Page) -> None:
                 page.update()
 
     # Layout
+    left_panel = ft.Container(
+        content=suggestions_view,
+        bgcolor=ft.Colors.with_opacity(0.92, ft.Colors.BLACK),
+        border=ft.border.all(1, ft.Colors.with_opacity(0.15, ft.Colors.GREY)),
+        border_radius=ft.border_radius.only(bottom_left=10, bottom_right=10),
+        clip_behavior=ft.ClipBehavior.HARD_EDGE,
+        expand=1,
+    )
+
+    right_panel = ft.Container(
+        content=definition_view,
+        border=ft.border.all(1, ft.Colors.with_opacity(0.10, ft.Colors.GREY)),
+        border_radius=ft.border_radius.only(bottom_left=10, bottom_right=10),
+        expand=2,
+    )
+
     root = ft.Column(
         controls=[
             ft.Row(controls=[search, theme_toggle]),
-            ft.Container(
-                content=suggestions_view,
-                border=ft.border.all(1, ft.Colors.with_opacity(0.15, ft.Colors.GREY)),
-                border_radius=8,
-            ),
-            ft.Container(
-                content=definition_view,
-                border=ft.border.all(1, ft.Colors.with_opacity(0.10, ft.Colors.GREY)),
-                border_radius=8,
+            ft.Row(
+                controls=[left_panel, right_panel],
                 expand=True,
+                spacing=10,
             ),
             status,
         ],
