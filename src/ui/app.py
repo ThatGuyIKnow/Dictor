@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import dataclass
+import os
 import time
 from typing import cast
 
@@ -282,6 +283,19 @@ def main(page: ft.Page) -> None:
         )
 
         # Window geometry (UX-02)
+        if os.environ.get("DICTOR_RESET_WINDOW", "") == "1":
+            # Escape hatch: clear persisted geometry if the window ends up off-screen.
+            for k in (
+                WINDOW_LEFT_KEY,
+                WINDOW_TOP_KEY,
+                WINDOW_WIDTH_KEY,
+                WINDOW_HEIGHT_KEY,
+            ):
+                await page.shared_preferences.remove(k)
+            await page.window.center()
+            page.update()
+            return
+
         prefs = {
             WINDOW_LEFT_KEY: await page.shared_preferences.get(WINDOW_LEFT_KEY),
             WINDOW_TOP_KEY: await page.shared_preferences.get(WINDOW_TOP_KEY),
