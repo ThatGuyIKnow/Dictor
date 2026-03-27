@@ -51,3 +51,12 @@ def test_window_state_from_prefs_accepts_only_ints() -> None:
     assert state.top is None
     assert state.width == 800
     assert state.height is None
+
+
+def test_sanitize_window_state_drops_out_of_range_geometry() -> None:
+    from src.ui.prefs import WindowState, sanitize_window_state
+
+    state = WindowState(left=999999, top=-999999, width=10, height=999999)
+    assert sanitize_window_state(state) == WindowState(
+        left=None, top=None, width=None, height=None
+    )

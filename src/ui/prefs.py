@@ -21,6 +21,28 @@ class WindowState:
     height: int | None
 
 
+def sanitize_window_state(state: WindowState) -> WindowState:
+    """Drop obviously-invalid persisted geometry values.
+
+    This prevents a saved window position from moving the window fully off-screen
+    (e.g., after a monitor topology change).
+    """
+
+    def _in_range(v: int | None, *, lo: int, hi: int) -> int | None:
+        if v is None:
+            return None
+        if lo <= v <= hi:
+            return v
+        return None
+
+    return WindowState(
+        left=_in_range(state.left, lo=-5000, hi=20000),
+        top=_in_range(state.top, lo=-5000, hi=20000),
+        width=_in_range(state.width, lo=240, hi=4000),
+        height=_in_range(state.height, lo=240, hi=4000),
+    )
+
+
 def theme_mode_to_pref(mode: ft.ThemeMode) -> str:
     return mode.name
 

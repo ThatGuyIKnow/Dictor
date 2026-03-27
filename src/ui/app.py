@@ -20,6 +20,7 @@ from src.ui.prefs import (
     WINDOW_WIDTH_KEY,
     theme_mode_from_pref,
     theme_mode_to_pref,
+    sanitize_window_state,
     window_state_from_prefs,
     window_state_to_prefs,
 )
@@ -288,6 +289,7 @@ def main(page: ft.Page) -> None:
             WINDOW_HEIGHT_KEY: await page.shared_preferences.get(WINDOW_HEIGHT_KEY),
         }
         state = window_state_from_prefs(prefs)
+        state = sanitize_window_state(state)
         if state.left is not None:
             page.window.left = state.left
         if state.top is not None:
@@ -337,6 +339,7 @@ def main(page: ft.Page) -> None:
             width=_number_to_int(page.window.width),
             height=_number_to_int(page.window.height),
         )
+        state = sanitize_window_state(state)
         for k, v in window_state_to_prefs(state).items():
             await page.shared_preferences.set(k, v)
 
