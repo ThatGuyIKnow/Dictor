@@ -87,10 +87,6 @@ def main(page: ft.Page) -> None:
             _render_all()
             page.update()
 
-            await search.focus()
-            _keep_caret_at_end()
-            page.update()
-
         page.run_task(_select_load_refocus)
 
     suggestion_rows: list[_SuggestionRow] = []
@@ -163,7 +159,12 @@ def main(page: ft.Page) -> None:
 
     def _definition_to_controls(entry: DefinitionEntry) -> list[ft.Control]:
         controls: list[ft.Control] = [
-            ft.Text(entry.lemma, size=18, weight=ft.FontWeight.BOLD),
+            ft.Text(
+                entry.lemma,
+                size=18,
+                weight=ft.FontWeight.BOLD,
+                selectable=True,
+            ),
         ]
 
         for idx, sense in enumerate(entry.senses, start=1):
@@ -285,6 +286,7 @@ def main(page: ft.Page) -> None:
             if page.theme_mode == ft.ThemeMode.DARK
             else ft.Icons.LIGHT_MODE
         )
+        _apply_left_panel_theme()
 
         # Window geometry (UX-02)
         if os.environ.get("DICTOR_RESET_WINDOW", "") == "1":
@@ -433,8 +435,15 @@ def main(page: ft.Page) -> None:
     )
 
     body = ft.Container(
-        content=ft.Row(
-            controls=[left_panel, right_panel],
+        content=ft.Column(
+            controls=[
+                ft.Row(
+                    controls=[left_panel, right_panel],
+                    expand=True,
+                    spacing=10,
+                ),
+                status,
+            ],
             expand=True,
             spacing=10,
         ),
@@ -458,18 +467,9 @@ def main(page: ft.Page) -> None:
             r.lemma.color = lemma_color
             r.score.color = score_color
 
-    root = ft.Column(
-        controls=[
-            body,
-            status,
-        ],
-        expand=True,
-        spacing=10,
-    )
+    root = ft.Column(controls=[body], expand=True, spacing=10)
 
     page.add(root)
-
-    _apply_left_panel_theme()
 
     # Apply preferences after the controls exist.
     page.run_task(_apply_prefs_on_startup)
