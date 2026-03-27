@@ -75,7 +75,12 @@ Plans:
   1. The AppImage file runs on a clean Ubuntu 20.04 system (glibc 2.31) without any additional packages installed
   2. All dictionary data is bundled inside the AppImage — no network call or external file is needed at runtime
   3. Double-clicking the AppImage opens the Dictor window within 2 seconds with a populated, queryable dictionary
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 04-appimage-packaging-01-PLAN.md — Make runtime asset resolution packaging-safe + add a headless smoke mode for AppImage validation
+- [ ] 04-appimage-packaging-02-PLAN.md — Implement Dockerized Ubuntu 20.04 AppImage build + automated smoke verification
+- [ ] 04-appimage-packaging-03-PLAN.md — Manual clean-system verification of AppImage double-click UX + <2s startup
 
 ## Progress
 
@@ -87,7 +92,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Data Foundation | 3/3 | Complete   | 2026-03-26 |
 | 2. Search & Definition | 5/5 | Complete | 2026-03-26 |
 | 3. GUI & UX | 3/3 | Complete | 2026-03-26 |
-| 4. AppImage Packaging | 0/? | Not started | - |
+| 4. AppImage Packaging | 0/3 | Not started | - |
 | 5. Nice UI/UX Polish | 2/2 | Complete | 2026-03-27 |
 
 ### Phase 5: Nice UI/UX polish: horizontal 1/3-2/3 layout; pre-load top 10; auto-show top recommendation while searching; blackish left panel; rounded bottom corners; dedicated left suggestions area with hidden overflow
