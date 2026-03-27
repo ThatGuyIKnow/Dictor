@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: "Checkpoint: 03-gui-ux-03 Task 2 (human verify)"
-last_updated: "2026-03-26T14:47:27.119Z"
-last_activity: 2026-03-26
+status: executing
+stopped_at: Phase 05 added
+last_updated: "2026-03-26T15:00:04.164Z"
+last_activity: 2026-03-26 -- Phase 05 execution started
 progress:
-  total_phases: 4
+  total_phases: 5
   completed_phases: 3
-  total_plans: 11
+  total_plans: 13
   completed_plans: 11
   percent: 91
 ---
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** Instant offline word lookup with fuzzy spell correction — no internet, no friction.
-**Current focus:** Phase 03 — gui-ux
+**Current focus:** Phase 05 — nice-ui-ux-polish
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
-Status: Awaiting human verification (Task 2)
-Last activity: 2026-03-26
+Phase: 05 (nice-ui-ux-polish) — EXECUTING
+Plan: 1 of 2
+Status: Executing Phase 05
+Last activity: 2026-03-26 -- Phase 05 execution started
 
 Progress: [█████████░] 91%
 
@@ -82,6 +82,10 @@ Recent decisions affecting current work:
 - [Phase 03-gui-ux]: Persist theme mode via ft.ThemeMode.name strings (SYSTEM/LIGHT/DARK)
 - [Phase 03-gui-ux]: Persist window geometry as four optional int keys; omit None on serialization
 
+### Roadmap Evolution
+
+- Phase 05 added: Nice UI/UX polish: horizontal 1/3-2/3 layout; pre-load top 10; auto-show top recommendation while searching; blackish left panel; rounded bottom corners; dedicated left suggestions area with hidden overflow
+
 ### Pending Todos
 
 None yet.
@@ -90,10 +94,9 @@ None yet.
 
 - Phase 1: `wn` SQLite bundling workflow needs prototyping (build hook vs. pre-committed artifact) — see SUMMARY.md open questions
 - Phase 4: `flet build linux` + appimagetool gap unverified on clean Ubuntu 20.04 — highest-risk phase
-- Phase 3: Re-run 03-gui-ux-03 Task 2 verification after fixing `page.run_task` coroutine handler crash (commit b11498c)
 
 ## Session Continuity
 
 Last session: 2026-03-26T13:43:54.237Z
-Stopped at: Checkpoint: 03-gui-ux-03 Task 2 (human verify)
+Stopped at: Phase 05 added
 Resume file: None
