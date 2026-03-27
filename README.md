@@ -29,8 +29,6 @@ Built with [Flet](https://flet.dev/) (Flutter/Dart) and [uv](https://docs.astral
 ### Building the AppImage
 
 - Docker (any recent version)
-- x86-64 host
-- Internet access (downloads Ubuntu packages, Flutter, and appimagetool on first run)
 
 ---
 
