@@ -16,6 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Search & Definition** - Fuzzy search and full definition retrieval working with unit tests, no GUI dependency
 - [x] **Phase 3: GUI & UX** - Flet window delivers the complete user experience with keyboard nav, dark mode, and UX polish (completed 2026-03-26)
 - [ ] **Phase 4: AppImage Packaging** - Self-contained AppImage runs on a clean Linux system without installation
+- [x] **Phase 5: Nice UI/UX Polish** - Horizontal 1/3-2/3 layout, dedicated suggestions panel, and live top-recommendation auto-preview (completed 2026-03-27)
 
 ## Phase Details
 
@@ -79,7 +80,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -87,14 +88,15 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 2. Search & Definition | 5/5 | Complete | 2026-03-26 |
 | 3. GUI & UX | 3/3 | Complete | 2026-03-26 |
 | 4. AppImage Packaging | 0/? | Not started | - |
+| 5. Nice UI/UX Polish | 2/2 | Complete | 2026-03-27 |
 
 ### Phase 5: Nice UI/UX polish: horizontal 1/3-2/3 layout; pre-load top 10; auto-show top recommendation while searching; blackish left panel; rounded bottom corners; dedicated left suggestions area with hidden overflow
 
 **Goal:** The GUI feels polished: a stable horizontal 1/3 (suggestions) + 2/3 (definition) layout with a dedicated dark suggestions panel, and the top recommendation auto-previews while the user is searching.
 **Requirements**: TBD
-**Depends on:** Phase 4
+**Depends on:** Phase 3
 **Plans:** 2 plans
 
 Plans:
 - [x] 05-nice-ui-ux-polish-horizontal-1-3-2-3-layout-pre-load-top-10-auto-show-top-recommendation-while-searching-blackish-left-panel-rounded-bottom-corners-dedicated-left-suggestions-area-with-hidden-overflow-01-PLAN.md — Add tested SearchSession auto-preview mode for top recommendation
-- [ ] 05-nice-ui-ux-polish-horizontal-1-3-2-3-layout-pre-load-top-10-auto-show-top-recommendation-while-searching-blackish-left-panel-rounded-bottom-corners-dedicated-left-suggestions-area-with-hidden-overflow-02-PLAN.md — Polish Flet UI layout/styling (horizontal split + dark clipped suggestions panel)
+- [x] 05-nice-ui-ux-polish-horizontal-1-3-2-3-layout-pre-load-top-10-auto-show-top-recommendation-while-searching-blackish-left-panel-rounded-bottom-corners-dedicated-left-suggestions-area-with-hidden-overflow-02-PLAN.md — Polish Flet UI layout/styling (horizontal split + dark clipped suggestions panel)
