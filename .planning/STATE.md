@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 05 added
-last_updated: "2026-03-26T15:00:04.164Z"
-last_activity: 2026-03-26 -- Phase 05 execution started
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-03-27T07:01:55.093Z"
+last_activity: 2026-03-27
 progress:
   total_phases: 5
   completed_phases: 3
   total_plans: 13
-  completed_plans: 11
+  completed_plans: 12
   percent: 91
 ---
 
@@ -26,9 +26,9 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Position
 
 Phase: 05 (nice-ui-ux-polish) — EXECUTING
-Plan: 1 of 2
-Status: Executing Phase 05
-Last activity: 2026-03-26 -- Phase 05 execution started
+Plan: 2 of 2
+Status: Ready to execute
+Last activity: 2026-03-27
 
 Progress: [█████████░] 91%
 
@@ -62,6 +62,7 @@ Progress: [█████████░] 91%
 | Phase 02-search-definition P05 | 1 min | 2 tasks | 4 files |
 | Phase 03-gui-ux P01 | 2 min | 1 tasks | 2 files |
 | Phase 03-gui-ux P02 | 3 min | 1 tasks | 3 files |
+| Phase 05 P01 | 0 min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,8 @@ Recent decisions affecting current work:
 - [Phase 03-gui-ux]: Strip trailing spaces from clipboard formatter lines to keep output clean and deterministic.
 - [Phase 03-gui-ux]: Persist theme mode via ft.ThemeMode.name strings (SYSTEM/LIGHT/DARK)
 - [Phase 03-gui-ux]: Persist window geometry as four optional int keys; omit None on serialization
+- [Phase 05]: Keep Enter as the only explicit selection; auto-preview only populates definition
+- [Phase 05]: Swallow definition lookup exceptions during auto-preview (definition stays None)
 
 ### Roadmap Evolution
 
@@ -97,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T13:43:54.237Z
-Stopped at: Phase 05 added
+Last session: 2026-03-27T07:01:55.089Z
+Stopped at: Completed 05-01-PLAN.md
 Resume file: None
