@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+# AppImage entrypoint.
+# AppRun lives at the AppDir root.
+
+APPDIR_PATH=$(dirname "$0")
+# Resolve to an absolute path (POSIX-safe).
+APPDIR=$(cd "$APPDIR_PATH" && pwd)
+export APPDIR
+
+export DICTOR_ASSETS_DIR="$APPDIR/usr/share/dictor/assets"
+
+exec "$APPDIR/usr/bin/Dictor" "$@"

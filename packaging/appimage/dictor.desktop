@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Dictor
+Exec=Dictor
+Icon=dictor
+Type=Application
+Categories=Utility;
+Terminal=false
