@@ -7,6 +7,7 @@ under src/assets/.
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from pathlib import Path
 
@@ -19,6 +20,30 @@ class DictionaryStore:
 
     @staticmethod
     def default_db_path() -> Path:
+        # Resolution order is packaging-safe and deterministic:
+        # 1) DICTOR_ASSETS_DIR/dictionary.db
+        # 2) APPDIR/usr/share/dictor/assets/dictionary.db (AppImage mountpoint)
+        # 3) src/assets/dictionary.db (dev path)
+
+        assets_dir = os.environ.get("DICTOR_ASSETS_DIR")
+        if assets_dir:
+            assets_path = Path(assets_dir).expanduser().resolve()
+            db_path = assets_path / "dictionary.db"
+            if not db_path.exists():
+                raise FileNotFoundError(
+                    f"Bundled dictionary DB not found at: {db_path} (from DICTOR_ASSETS_DIR)"
+                )
+            return db_path
+
+        appdir = os.environ.get("APPDIR")
+        if appdir:
+            appdir_path = Path(appdir).expanduser().resolve()
+            db_path = (
+                appdir_path / "usr" / "share" / "dictor" / "assets" / "dictionary.db"
+            )
+            if db_path.exists():
+                return db_path
+
         db_path = Path(__file__).parent / "assets" / "dictionary.db"
         if not db_path.exists():
             raise FileNotFoundError(
@@ -35,20 +60,12 @@ class DictionaryStore:
     def _resolved_wordlist_path(self) -> Path:
         """Prefer a sidecar wordlist next to the DB when present.
 
-        For the bundled DB (default path), this resolves to src/assets/wordlist.txt.
+        For the default DB path (dev bundle or AppImage), this resolves to a wordlist.txt
+        next to the resolved dictionary.db.
         For custom DB paths (tests, tooling), this resolves to <db_dir>/wordlist.txt.
         """
 
         db_path = self._resolved_db_path()
-
-        try:
-            bundled_db = self.default_db_path().resolve()
-        except FileNotFoundError:
-            bundled_db = None
-
-        if bundled_db is not None and db_path == bundled_db:
-            return Path(__file__).parent / "assets" / "wordlist.txt"
-
         return db_path.with_name("wordlist.txt")
 
     def open(self) -> None:
