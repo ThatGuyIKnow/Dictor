@@ -44,7 +44,7 @@ Instant offline word lookup with fuzzy spell correction — no internet, no fric
 - AppImage packaging planned for Phase 4 (tooling to be validated on Ubuntu 20.04)
 
 Current UI state:
-- Compact Flet UI wired to `SearchSession` (live suggestions + Enter/Escape)
+- Horizontal split Flet UI wired to `SearchSession` (stable suggestions panel + live definition preview)
 - Theme persistence + window geometry persistence via shared preferences
 - Ctrl+Shift+C copies the current definition as stable plain text
 
@@ -83,4 +83,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after Phase 3 completion*
+*Last updated: 2026-03-27 after Phase 5 completion*
