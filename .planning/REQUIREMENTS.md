@@ -29,7 +29,7 @@
 
 - [x] **DATA-01**: App bundles an offline dictionary database (WordNet via `wn` package) — no internet required at runtime
 - [x] **DATA-02**: App starts in under 2 seconds on a modern Linux desktop
-- [ ] **PKG-01**: App is distributed as a self-contained AppImage for Linux
+- [x] **PKG-01**: App is distributed as a self-contained AppImage for Linux
 
 ## v2 Requirements
 
@@ -82,7 +82,7 @@ Explicitly excluded. Documented to prevent scope creep.
 | UX-01 | Phase 3 | Complete |
 | UX-02 | Phase 3 | Complete |
 | UX-03 | Phase 3 | Complete |
-| PKG-01 | Phase 4 | Pending |
+| PKG-01 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 14 total

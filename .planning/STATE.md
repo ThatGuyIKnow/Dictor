@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Phase 05 complete
-last_updated: "2026-03-27T08:21:00Z"
+status: executing
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-03-27T08:35:39.700Z"
 last_activity: 2026-03-27
 progress:
   total_phases: 5
   completed_phases: 4
-  total_plans: 13
-  completed_plans: 13
-  percent: 80
+  total_plans: 16
+  completed_plans: 14
+  percent: 91
 ---
 
 # Project State
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 
 ## Current Position
 
-Phase: 04 (appimage-packaging)
-Plan: Not started
-Status: Not started
+Phase: 04 (appimage-packaging) — EXECUTING
+Plan: 2 of 3
+Status: Ready to execute
 Last activity: 2026-03-27
 
 Progress: [█████████░] 91%
@@ -64,6 +64,7 @@ Progress: [█████████░] 91%
 | Phase 03-gui-ux P02 | 3 min | 1 tasks | 3 files |
 | Phase 05 P01 | 0 min | 2 tasks | 2 files |
 | Phase 05 P02 | 0 min | 3 tasks | 5 files |
+| Phase 04 P01 | 3 min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -85,6 +86,8 @@ Recent decisions affecting current work:
 - [Phase 03-gui-ux]: Persist window geometry as four optional int keys; omit None on serialization
 - [Phase 05]: Keep Enter as the only explicit selection; auto-preview only populates definition
 - [Phase 05]: Swallow definition lookup exceptions during auto-preview (definition stays None)
+- [Phase 04]: DictionaryStore.default_db_path resolution order: DICTOR_ASSETS_DIR → APPDIR → src/assets
+- [Phase 04]: Smoke mode prints key=value lines and exits 1 when smoke_ms > 2000
 
 ### Roadmap Evolution
 
@@ -101,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-27T07:01:55.089Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-27T08:35:39.697Z
+Stopped at: Completed 04-01-PLAN.md
 Resume file: None

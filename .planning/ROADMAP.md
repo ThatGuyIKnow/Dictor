@@ -78,7 +78,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 04-appimage-packaging-01-PLAN.md — Make runtime asset resolution packaging-safe + add a headless smoke mode for AppImage validation
+- [x] 04-appimage-packaging-01-PLAN.md — Make runtime asset resolution packaging-safe + add a headless smoke mode for AppImage validation
 - [ ] 04-appimage-packaging-02-PLAN.md — Implement Dockerized Ubuntu 20.04 AppImage build + automated smoke verification
 - [ ] 04-appimage-packaging-03-PLAN.md — Manual clean-system verification of AppImage double-click UX + <2s startup
 
