@@ -22,6 +22,7 @@ class SearchSessionConfig:
     min_chars: int = 2
     debounce_ms: int = 150
     limit: int = 10
+    auto_preview_top: bool = False
 
 
 class SearchSession:
@@ -67,6 +68,17 @@ class SearchSession:
         self.selected_index = 0 if self.results.suggestions else None
         self.selected_lemma = None
         self.definition = None
+
+        if (
+            self._config.auto_preview_top
+            and self.results is not None
+            and self.results.suggestions
+        ):
+            top = self.results.suggestions[0].lemma
+            try:
+                self.definition = self._definitions.get(top)
+            except Exception:
+                self.definition = None
 
         self._scheduled_at_ms = None
         return True

@@ -93,6 +93,16 @@ def test_poll_after_debounce_returns_results_with_canonical_spelling(
     assert _session.results.canonical == "definition"
 
 
+def test_default_poll_does_not_populate_definition_until_enter(
+    _session: SearchSession,
+) -> None:
+    _session.on_text_changed("definaton", now_ms=0)
+    assert _session.poll(now_ms=150) is True
+
+    assert _session.definition is None
+    assert _session.selected_lemma is None
+
+
 def test_auto_preview_top_populates_definition_after_debounce_without_selection(
     tmp_path: Path,
 ) -> None:
@@ -115,6 +125,30 @@ def test_auto_preview_top_populates_definition_after_debounce_without_selection(
     assert session.definition is not None
     assert session.definition.lemma == "definition"
     assert session.selected_lemma is None
+
+
+def test_auto_preview_top_with_no_suggestions_keeps_definition_none(
+    tmp_path: Path,
+) -> None:
+    db_path = tmp_path / "fixture.db"
+    _create_fixture_db(db_path)
+
+    store = DictionaryStore(str(db_path))
+    definitions = DefinitionService(store)
+    engine = SearchEngine([])
+
+    session = SearchSession(
+        engine=engine,
+        definitions=definitions,
+        config=SearchSessionConfig(auto_preview_top=True),
+    )
+
+    session.on_text_changed("zz", now_ms=0)
+    assert session.poll(now_ms=150) is True
+
+    assert session.results is not None
+    assert not session.results.suggestions
+    assert session.definition is None
 
 
 def test_arrow_keys_navigate_suggestions_clamped(_session: SearchSession) -> None:
